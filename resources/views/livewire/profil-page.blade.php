@@ -1,6 +1,4 @@
-@extends('layouts.app')
-
-@section('content')
+<div>
     <!-- Hero -->
     <section class="h-36 sm:h-[40vh] flex items-center justify-center bg-blue-700 text-white">
         <div class="text-center px-4">
@@ -66,7 +64,7 @@
                     @php
                         // Perbaiki atribut yang typo (high/wide) menjadi height/width
                         $embed = $profile->map_embed;
-                        $embed = preg_replace_callback('/\b(high|wide)\s*=\s*("[^"]*"|\'[^\']*\'|[^\s>]+)/i', function($m) {
+                        $embed = preg_replace_callback('/\b(high|wide)\s*=\s*("[^"]*"|\'[^\']*'|[^\s>]+)/i', function($m) {
                             return str_ireplace(['high=', 'wide='], ['height=', 'width='], $m[0]);
                         }, $embed);
                     @endphp
@@ -234,4 +232,4 @@
             }
         </script>
     </section>
-@endsection
+</div>

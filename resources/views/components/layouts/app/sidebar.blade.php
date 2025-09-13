@@ -20,16 +20,8 @@
         <flux:navlist variant="outline">
             <flux:navlist.group :heading="__('SETTINGS')" class="grid">
                 <!-- Profil Desa -->
-                <flux:navlist.item icon="building-library" :href="route('profil-desa.edit')"
-                    :current="request()->routeIs('profil-desa.*')" wire:navigate>
-                    {{ __('Profil Desa') }}
-                </flux:navlist.item>
-
-                <!-- Berita -->
-                <flux:navlist.item icon="newspaper" :href="route('berita.index')"
-                    :current="request()->routeIs('berita.*')" wire:navigate>
-                    {{ __('Berita') }}
-                </flux:navlist.item>
+    
+               
 
                 <!-- Agenda -->
                 <flux:navlist.item icon="calendar" :href="route('agenda.index')"

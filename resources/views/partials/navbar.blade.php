@@ -1,6 +1,4 @@
-@php
-    $profil = \App\Models\Profile::first();
-@endphp
+
 <nav x-data="navbar()" x-cloak @keydown.escape.window="closeAll()" role="navigation" aria-label="Main navigation"
     class="bg-white shadow sticky top-0 z-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -43,7 +41,7 @@
                         <a href="{{ route('profil') }}" role="menuitem"
                             class="block px-4 py-2 text-sm text-gray-800 hover:bg-emerald-700 hover:text-white focus:outline-none">Tentang
                             Desa</a>
-                        <a href="#" role="menuitem"
+                        <a href="{{ route('ppid.public') }}" role="menuitem"
                             class="block px-4 py-2 text-sm text-gray-800 hover:bg-emerald-700 hover:text-white focus:outline-none">PPID</a>
                         <a href="#" role="menuitem"
                             class="block px-4 py-2 text-sm text-gray-800 hover:bg-emerald-700 hover:text-white focus:outline-none">Dokumentasi
@@ -54,15 +52,10 @@
                     </div>
                 </div>
 
-                <a href="#"
-                    class="px-3 py-2 rounded-md text-sm font-medium text-gray-800 hover:bg-emerald-700 hover:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500">Pemerintahan</a>
-                <a href="#"
-                    class="px-3 py-2 rounded-md text-sm font-medium text-gray-800 hover:bg-emerald-700 hover:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500">Statistik</a>
-                <a href="#"
-                    class="px-3 py-2 rounded-md text-sm font-medium text-gray-800 hover:bg-emerald-700 hover:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500">Infografik</a>
-                <a href="#"
-                    class="px-3 py-2 rounded-md text-sm font-medium text-gray-800 hover:bg-emerald-700 hover:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500">Pelayanan
-                    Desa</a>
+                <a href="{{ route('berita.index') }}"wire:navigate class="px-3 py-2 rounded-md text-sm font-medium text-gray-800 hover:bg-emerald-700 hover:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500">Berita Desa</a>
+                <a href="#" class="px-3 py-2 rounded-md text-sm font-medium text-gray-800 hover:bg-emerald-700 hover:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500">Pemerintahan</a>
+                <a href="#" class="px-3 py-2 rounded-md text-sm font-medium text-gray-800 hover:bg-emerald-700 hover:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500">Statistik</a>
+                <a href="#" class="px-3 py-2 rounded-md text-sm font-medium text-gray-800 hover:bg-emerald-700 hover:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500">Infografik</a>
             </div>
 
             <!-- Tombol Hamburger (Mobile) -->
@@ -128,6 +121,8 @@
                 </div>
             </div>
 
+            <a href="{{ route('berita.index') }}" wire:navigate
+                class="block px-3 py-2 rounded-md text-base font-medium text-gray-800 hover:bg-emerald-700 hover:text-white focus:outline-none">Berita Desa</a>
             <a href="#"
                 class="block px-3 py-2 rounded-md text-base font-medium text-gray-800 hover:bg-emerald-700 hover:text-white focus:outline-none">Pemerintahan</a>
             <a href="#"

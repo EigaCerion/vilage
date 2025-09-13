@@ -6,28 +6,31 @@ use App\Http\Controllers\AgendaController;
 use App\Http\Controllers\GaleriController;
 use App\Livewire\Settings\Appearance;
 use App\Livewire\Settings\Password;
-use App\Livewire\Settings\Profile;
-use Illuminate\Support\Facades\Route;
-
-
-
-
-Route::get('/', function () {
-    return view('pages.welcome');
-})->name('home');
-Route::get('/profil-desa', [ProfileController::class, 'index'])->name('profil');
+use App\Livewire\Settings\Profile; 
 use App\Http\Controllers\AparaturController;
 use App\Livewire\PpidPage;
+use App\Livewire\PublicPpidPage;
+use App\Livewire\PublicBeritaPage;
+use App\Livewire\WelcomePage;
+use App\Livewire\ProfilPage;
+
+
+
+Route::get('/', WelcomePage::class)->name('home');
+Route::get('/profil-desa', ProfilPage::class)->name('profil');
+
 
 Route::get('/aparatur', [AparaturController::class, 'index'])->name('aparatur');
 Route::get('/aparatur/{aparatur}', [AparaturController::class, 'show'])->name('aparatur.show');
 Route::get('/organisasi', [AparaturController::class, 'organisasi'])->name('organisasi');
-Route::get('/ppid', [PpidPage::class, 'render'])->name('ppid');
+Route::get('/ppid', PpidPage::class)->name('ppid');
 // Berita, Agenda, Galeri, Kontak publik
-Route::get('/berita', [BeritaController::class, 'public'])->name('berita');
+Route::get('/berita', PublicBeritaPage::class)->name('berita.index');
+Route::get('/berita/{berita}', [BeritaController::class, 'showPublic'])->name('berita.show');
 Route::get('/agenda', [AgendaController::class, 'public'])->name('agenda');
 Route::get('/galeri', [GaleriController::class, 'public'])->name('galeri');
 Route::view('/kontak', 'pages.kontak')->name('kontak');
+Route::get('/informasi-publik-ppid', PublicPpidPage::class)->name('ppid.public');
 
 
 /*
@@ -53,9 +56,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('profil-desa/edit', [ProfileController::class, 'edit'])->name('profil-desa.edit');
     Route::put('profil-desa', [ProfileController::class, 'update'])->name('profil-desa.update');
 
-    Route::resource('agenda', AgendaController::class)->only(['index']);
-    Route::resource('berita', BeritaController::class)->only(['index']);
-    Route::resource('galeri', GaleriController::class)->only(['index']);
+
 
     // Admin CRUD untuk Aparatur
     Route::get('admin/aparatur', [AparaturController::class, 'adminIndex'])->name('admin.aparatur.index');

@@ -22,5 +22,6 @@ class DatabaseSeeder extends Seeder
 
         $this->call(ProfileSeeder::class);
     $this->call(AparaturSeeder::class);
+    $this->call(BeritaSeeder::class);
     }
 }

@@ -3,6 +3,7 @@
 
 <head>
     @include('partials.head')
+    @livewireStyles
 </head>
 
 <body class="antialiased bg-gray-50">
@@ -11,15 +12,12 @@
     @include('partials.navbar')
 
     <main>
-        @yield('content')
+        {{ $slot }}
     </main>
 
     {{-- Footer --}}
     @include('partials.footer')
-
-    {{-- Script --}}
-    @include('partials.script')
+    @livewireScripts
     @stack('scripts')
 </body>
-
 </html>
